@@ -36,20 +36,17 @@ export default function Pizza3x1Page() {
             {especialidades3x1.map((especialidad, index) => (
               <Card
                 key={especialidad.name}
-                className="group cursor-pointer hover:shadow-xl transition-all duration-300 hover:scale-105 border-2 hover:border-secondary animate-fadeIn bg-gradient-to-br from-card to-secondary/5"
+                className="group cursor-pointer hover:shadow-2xl transition-all duration-300 hover:scale-105 border-4 border-secondary/60 animate-fadeIn bg-gradient-to-br from-card via-secondary/5 to-accent/5 hover:border-secondary/100 hover:shadow-glow"
                 style={{ animationDelay: `${index * 50}ms` }}
                 onClick={() => handlePizzaClick(especialidad)}
               >
-                <CardHeader className="pb-2 pt-4 px-3">
-                  <CardTitle className="text-center text-sm font-extrabold text-foreground group-hover:text-secondary transition-colors line-clamp-1">
+                <CardHeader className="pb-3 pt-4 px-3 bg-gradient-to-r from-secondary/10 to-accent/10">
+                  <CardTitle className="text-center text-lg sm:text-xl md:text-base font-extrabold text-secondary group-hover:text-secondary/80 transition-colors line-clamp-2">
                     {especialidad.name}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="pt-2 pb-3 px-3">
-                  <p className="text-xs text-muted-foreground text-center mb-3 line-clamp-2 min-h-[2.5rem]">
-                    {especialidad.ingredients}
-                  </p>
-                  <Button size="sm" className="w-full text-xs h-8 font-bold gradient-secondary shadow-md hover:shadow-glow hover:scale-105 transition-all duration-300">
+                <CardContent className="pt-3 pb-3 px-3">
+                  <Button size="sm" className="w-full text-xs h-8 font-bold bg-gradient-to-r from-secondary via-accent to-primary text-white hover:from-secondary/90 hover:via-accent/90 hover:to-primary/90 shadow-md hover:shadow-glow hover:scale-105 transition-all duration-300">
                     Ver Opciones
                   </Button>
                 </CardContent>

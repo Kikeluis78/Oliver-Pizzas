@@ -70,19 +70,28 @@ export default function PaquetesPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {paquetes.map((pkg) => (
-            <Card key={pkg.id} className="overflow-hidden hover:shadow-xl transition-all duration-300 hover:scale-105 border-2 hover:border-accent bg-gradient-to-br from-card to-accent/5">
-              <div className="relative aspect-video">
+            <Card key={pkg.id} className="group overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-105 border-4 border-accent/60 bg-gradient-to-br from-card via-accent/10 to-secondary/10 hover:border-accent/100 hover:shadow-glow">
+              <div className="relative aspect-video bg-gradient-to-br from-accent/20 to-secondary/20">
                 <Image src={pkg.image || "/placeholder.svg"} alt={pkg.name} fill className="object-cover" />
               </div>
-              <CardHeader>
-                <CardTitle className="text-xl font-extrabold">{pkg.name}</CardTitle>
-                <CardDescription className="font-medium">{pkg.description}</CardDescription>
+              <CardHeader className="bg-gradient-to-r from-accent/15 to-secondary/15">
+                <CardTitle className="text-2xl font-extrabold bg-gradient-to-r from-accent to-secondary bg-clip-text text-transparent group-hover:from-accent/80 group-hover:to-secondary/80 transition-all">
+                  {pkg.name}
+                </CardTitle>
+                <CardDescription className="font-bold text-base text-accent/90">
+                  {pkg.description}
+                </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pt-6">
                 <div className="flex items-center justify-between">
-                  <span className="text-3xl font-extrabold bg-gradient-to-r from-primary to-destructive bg-clip-text text-transparent">${pkg.price}</span>
-                  <Button onClick={() => handleAddToCart(pkg)} className="gap-2 gradient-accent shadow-md hover:shadow-glow hover:scale-105 transition-all duration-300 font-bold">
-                    <ShoppingCart className="h-4 w-4" />
+                  <span className="text-3xl font-extrabold bg-gradient-to-r from-accent to-secondary bg-clip-text text-transparent">
+                    ${pkg.price}
+                  </span>
+                  <Button 
+                    onClick={() => handleAddToCart(pkg)} 
+                    className="gap-2 bg-gradient-to-r from-accent via-secondary to-primary text-white hover:from-accent/90 hover:via-secondary/90 hover:to-primary/90 shadow-md hover:shadow-glow hover:scale-110 transition-all duration-300 font-bold h-11"
+                  >
+                    <ShoppingCart className="h-5 w-5" />
                     Agregar
                   </Button>
                 </div>

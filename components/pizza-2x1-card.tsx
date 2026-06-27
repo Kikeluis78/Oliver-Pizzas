@@ -219,13 +219,18 @@ export function Pizza2x1Card({ especialidad, allEspecialidades }: Pizza2x1CardPr
   }
 
   return (
-    <Card className="flex flex-col hover:shadow-xl transition-all duration-300 hover:scale-[1.02] animate-fadeIn">
-      <CardHeader className="bg-gradient-to-br from-primary/10 to-accent/10">
-        <CardTitle className="text-xl text-balance">{especialidad.name}</CardTitle>
-        <p className="text-sm text-muted-foreground text-pretty">{especialidad.ingredients}</p>
-      </CardHeader>
+    <div className="space-y-6">
+      <Card className="border-2 bg-gradient-to-br from-card to-primary/5">
+        <CardHeader className="bg-gradient-to-r from-primary/10 to-secondary/10">
+          <div className="space-y-2">
+            <CardTitle className="text-2xl">{especialidad.name}</CardTitle>
+            <p className="text-sm text-muted-foreground">{especialidad.ingredients}</p>
+          </div>
+        </CardHeader>
+      </Card>
 
-      <CardContent className="flex-1 space-y-4">
+      <Card className="border-2 bg-gradient-to-br from-card to-primary/5">
+        <CardContent className="pt-6 space-y-6">
         {/* Size selector */}
         <div className="space-y-2">
           <Label className="text-[50px] font-semibold">Tamaño</Label>
@@ -383,7 +388,7 @@ export function Pizza2x1Card({ especialidad, allEspecialidades }: Pizza2x1CardPr
         <div className="space-y-3 border-t pt-3">
           <Label className="text-base font-semibold">Anotaciones Especiales</Label>
           <Textarea
-            placeholder="Agraga o quita ingredientes ejemplo:  Sin cebolla, extra queso, orilla de queso, etc."
+            placeholder="Agrega o quita ingredientes. Ejemplo: Sin cebolla, extra queso, etc."
             value={anotaciones}
             onChange={(e) => setAnotaciones(e.target.value)}
             className="min-h-[80px] resize-none"
@@ -391,28 +396,27 @@ export function Pizza2x1Card({ especialidad, allEspecialidades }: Pizza2x1CardPr
           />
           <p className="text-xs text-muted-foreground text-right">{anotaciones.length}/200</p>
         </div>
-      </CardContent>
 
-      <CardFooter className="flex flex-col gap-3 bg-gradient-to-br from-primary/5 to-accent/5">
-        <div className="text-center w-full space-y-1">
-          {extraTotal > 0 ? (
-            <div className="text-xs font-semibold text-primary">
-              Mitad y mitad: +${mitadYMitadExtra} por pizza (extra total +${extraTotal})
-            </div>
-          ) : null}
-          <div className="text-2xl font-bold text-primary">${finalPrice}</div>
+        {/* Resumen */}
+        <div className="border-t pt-4 space-y-3">
+          <div className="space-y-1 text-center bg-primary/5 p-4 rounded-lg">
+            {extraTotal > 0 && (
+              <p className="text-xs font-semibold text-primary">
+                Extras: +${extraTotal}
+              </p>
+            )}
+            <p className="text-3xl font-bold text-primary">${finalPrice}</p>
+            <p className="text-xs text-muted-foreground">Promoción 2x1</p>
+          </div>
+          <Button 
+            onClick={handleAddToCart} 
+            className="w-full h-12 text-lg font-bold gradient-primary shadow-md hover:shadow-glow transition-all duration-200 hover:scale-105"
+          >
+            Agregar al Carrito
+          </Button>
         </div>
-        <Button onClick={handleAddToCart} className="w-full transition-all duration-200 hover:scale-105" size="lg">
-          Agregar 2x1 al Carrito
-        </Button>
-        <Button 
-          variant="outline" 
-          className="w-full"
-          onClick={() => router.push("/pizzas")}
-        >
-          Volver a Especialidades
-        </Button>
-      </CardFooter>
+      </CardContent>
     </Card>
+    </div>
   )
 }

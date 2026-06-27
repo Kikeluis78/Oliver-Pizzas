@@ -1,7 +1,7 @@
 {
-  "name": "Pizza Express MX",
-  "short_name": "PizzaExpress",
-  "description": "Rápido, rico y a tu puerta",
+  "name": "Oliver Pizza",
+  "short_name": "OliverPizza",
+  "description": "Un incomparable Sabor",
   "theme_color": "#ffffff",
   "background_color": "#ffffff",
   "display": "standalone",
@@ -15,8 +15,8 @@
   "screenshots": [],
   "shortcuts": [
     {
-      "name": "Pizza Express MX",
-      "short_name": "PizzaExpress",
+      "name": "Oliver Pizza",
+      "short_name": "OliverPizza",
       "description": "Realiza un nuevo pedido",
       "url": "/ordenar",
       "icons": [{ "src": "/icon-96x96.png", "sizes": "96x96", "type": "image/png" }]

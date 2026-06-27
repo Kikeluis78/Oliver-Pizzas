@@ -72,11 +72,11 @@ interface PizzeriaConfig {
 // Luego exportas con el tipo
 export const pizzeriaConfig: PizzeriaConfig = {
   // Información básica
-  nombre: "OLIVER PIZZA",
+  nombre: "Oliver Pizza",
   slogan: "Un incomparable Sabor",
   desarrollador: "Enrique Vargas",
   telefonos: ["555641-3104", "554634-0765", "555641-3132"],
-  email: "contacto@pizzaexpressmx.com",
+  email: "contacto@oliverpizza.com",
   ubicacion: "Calle: Colonia:",
   ciudad: "Ciudad de Mexico",
   coordenadas: "",
@@ -108,11 +108,11 @@ export const pizzeriaConfig: PizzeriaConfig = {
   },
 
   social: {
-    facebook: "https://facebook.com/pizzaexpressmx",
-    instagram: "https://instagram.com/pizzaexpressmx",
-    twitter: "https://twitter.com/pizzaexpressmx",
-    youtube: "https://youtube.com/pizzaexpressmx",
-    x: "https://twitter.com/pizzaexpressmx",
+    facebook: "https://facebook.com/oliverpizza",
+    instagram: "https://instagram.com/oliverpizza",
+    twitter: "https://twitter.com/oliverpizza",
+    youtube: "https://youtube.com/oliverpizza",
+    x: "https://twitter.com/oliverpizza",
   },
 
   // Horarios
@@ -166,8 +166,8 @@ export const pizzeriaConfig: PizzeriaConfig = {
   // ─── FEATURE FLAGS ───────────────────────────────────────────
   features: {
     promo2x1: true,
-    promo3x1:false,
-    paquetes: false,
+    promo3x1:true,
+    paquetes: true,
     spaguetti: true,
     bebidas: true,
     recompensas: true,

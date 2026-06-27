@@ -13,14 +13,14 @@ const geist = Geist({
 })
 
 export const metadata: Metadata = {
-  title: "Pizza Express MX",
-  description: "Rápido, rico y a tu puerta",
+  title: "Oliver Pizza",
+  description: "Un incomparable Sabor",
   generator: "v0.app",
   manifest: "/manifest.json",
-  applicationName: "Pizza Express MX",
+  applicationName: "Oliver Pizza",
   appleWebApp: {
     capable: true,
-    title: "Pizza Express MX",
+    title: "Oliver Pizza",
     statusBarStyle: "default",
   },
   formatDetection: {

@@ -23,7 +23,7 @@ export default function ComplementosPage() {
           <div className="space-y-8">
             {features.bebidas && (
             <section>
-              <h2 className="text-3xl font-extrabold mb-4 text-primary">Bebidas</h2>
+              <h2 className="text-3xl font-extrabold mb-4 text-success">Bebidas</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {complementos.bebidas.map((item) => (
                   <ComplementoCard key={item.id} complemento={item} />
@@ -34,7 +34,7 @@ export default function ComplementosPage() {
 
             {features.spaguetti && (
             <section>
-              <h2 className="text-3xl font-extrabold mb-4 text-secondary">Spaguetti</h2>
+              <h2 className="text-3xl font-extrabold mb-4 text-success">Spaguetti</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {complementos.spaguetti.map((item) => (
                   <ComplementoCard key={item.id} complemento={item} />

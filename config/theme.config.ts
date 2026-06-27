@@ -14,7 +14,7 @@ export const themeConfig = {
 
   // Logo y favicon
   logo: {
-    text: "Pizza Express MX",
+    text: "Oliver Pizza",
     icon: "🍕",
   },
 }

@@ -241,14 +241,18 @@ export function Pizza3x1Card({ especialidad, allEspecialidades }: Pizza3x1CardPr
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center justify-between">
-          <span>Promoción 3x1</span>
-          <Badge variant="default" className="ml-2">Tres pizzas al precio de una</Badge>
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-6 max-h-[70vh] overflow-y-auto">
+    <div className="space-y-6">
+      <Card className="border-2 bg-gradient-to-br from-card to-accent/5">
+        <CardHeader className="bg-gradient-to-r from-accent/10 to-secondary/10">
+          <div className="space-y-2">
+            <CardTitle className="text-2xl">{especialidad.name}</CardTitle>
+            <p className="text-sm text-muted-foreground">{especialidad.ingredients}</p>
+          </div>
+        </CardHeader>
+      </Card>
+
+      <Card className="border-2 bg-gradient-to-br from-card to-accent/5">
+        <CardContent className="pt-6 space-y-6 max-h-[70vh] overflow-y-auto">
         {/* Tamaño */}
         <div>
           <Label className="text-base font-semibold mb-2 block">Tamaño</Label>
@@ -271,7 +275,7 @@ export function Pizza3x1Card({ especialidad, allEspecialidades }: Pizza3x1CardPr
 
         {/* Primera Pizza */}
         <div className="space-y-3 border-t pt-3">
-          <Label className="text-base font-semibold text-red-500">Primera Pizza (3x1)</Label>
+          <Label className="text-base font-semibold text-green-500">Primera Pizza: {especialidad.name}</Label>
 
           <div>
             <Label className="text-xs">Tipo</Label>
@@ -493,15 +497,27 @@ export function Pizza3x1Card({ especialidad, allEspecialidades }: Pizza3x1CardPr
             className="resize-none"
           />
         </div>
+
+        {/* Resumen */}
+        <div className="border-t pt-4 space-y-3">
+          <div className="space-y-1 text-center bg-accent/5 p-4 rounded-lg">
+            {extraTotal > 0 && (
+              <p className="text-xs font-semibold text-accent">
+                Extras: +${extraTotal}
+              </p>
+            )}
+            <p className="text-3xl font-bold text-accent">${finalPrice}</p>
+            <p className="text-xs text-muted-foreground">Promoción 3x1</p>
+          </div>
+          <Button 
+            onClick={handleAddToCart} 
+            className="w-full h-12 text-lg font-bold bg-gradient-to-r from-accent via-secondary to-primary text-white hover:from-accent/90 hover:via-secondary/90 hover:to-primary/90 shadow-md hover:shadow-glow transition-all duration-200 hover:scale-105"
+          >
+            Agregar al Carrito
+          </Button>
+        </div>
       </CardContent>
-      <CardFooter className="border-t bg-muted/50 pt-4 flex gap-2">
-        <Button onClick={() => router.push("/pizzas")} variant="outline" className="flex-1">
-          Volver
-        </Button>
-        <Button onClick={handleAddToCart} className="flex-1">
-          Agregar al Carrito - ${finalPrice}
-        </Button>
-      </CardFooter>
     </Card>
+    </div>
   )
 }

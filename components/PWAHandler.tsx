@@ -65,7 +65,7 @@ export default function PWAHandler() {
       // Fallback para navegadores que no soportan beforeinstallprompt
       if (navigator.share) {
         navigator.share({
-          title: 'Pizza Express MX',
+          title: 'Oliver Pizza',
           text: 'Instala nuestra app para una mejor experiencia',
           url: window.location.href,
         })

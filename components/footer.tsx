@@ -2,37 +2,11 @@
 
 import { Facebook, Instagram, MapPin, Youtube, FileText, Cookie, Shield } from "lucide-react"
 import Link from "next/link"
-import { useState, useEffect } from "react"
 import { pizzeriaConfig } from "@/config/pizzeria.config"
 
 export function Footer() {
-  const [isVisible, setIsVisible] = useState(true)
-  const [lastScrollY, setLastScrollY] = useState(0)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY
-
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setIsVisible(false)
-      } else {
-        setIsVisible(true)
-      }
-
-      setLastScrollY(currentScrollY)
-    }
-
-    window.addEventListener("scroll", handleScroll, { passive: true })
-
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [lastScrollY])
-
   return (
-    <footer
-      className={`border-t bg-gradient-to-br from-primary/10 via-card to-accent/10 transition-all duration-500 ${
-        isVisible ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
-      }`}
-    >
+    <footer className="border-t bg-gradient-to-br from-primary/10 via-card to-accent/10">
       <div className="container mx-auto px-4 py-12">
         <div className="grid gap-8 md:grid-cols-4">
           {/* Siguenos */}
