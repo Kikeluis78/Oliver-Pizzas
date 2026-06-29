@@ -77,7 +77,7 @@ export const pizzeriaConfig: PizzeriaConfig = {
   desarrollador: "Enrique Vargas",
   telefonos: ["555641-3104", "554634-0765", "555641-3132"],
   email: "contacto@oliverpizza.com",
-  ubicacion: "Calle: Colonia:",
+  ubicacion: "Av. 5 Esq. Crisoforo Solido, Col. Escuadron 201, Alcaldia: Iztapalapa",
   ciudad: "Ciudad de Mexico",
   coordenadas: "",
 
@@ -166,7 +166,7 @@ export const pizzeriaConfig: PizzeriaConfig = {
   // ─── FEATURE FLAGS ───────────────────────────────────────────
   features: {
     promo2x1: true,
-    promo3x1:true,
+    promo3x1:false,
     paquetes: true,
     spaguetti: true,
     bebidas: true,

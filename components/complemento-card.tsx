@@ -46,9 +46,9 @@ export function ComplementoCard({ complemento }: ComplementoCardProps) {
   }
 
   return (
-    <Card className="group flex flex-col hover:shadow-2xl transition-all duration-300 hover:scale-105 border-4 border-accent/50 bg-gradient-to-br from-card via-accent/5 to-success/5 hover:border-success/80 hover:shadow-glow">
-      <CardHeader className="bg-gradient-to-r from-success/10 to-accent/10 pb-4">
-        <CardTitle className="text-2xl font-extrabold text-success group-hover:text-success/80 transition-colors">
+    <Card className="group flex flex-col hover:shadow-2xl transition-all duration-300 hover:scale-105 border-4 border-secondary/60 bg-gradient-to-br from-card via-secondary/10 to-accent/10 hover:border-secondary/100 hover:shadow-glow">
+      <CardHeader className="bg-gradient-to-r from-secondary/20 via-accent/10 to-primary/10 pb-4">
+        <CardTitle className="text-2xl font-extrabold text-secondary group-hover:text-secondary/80 transition-colors">
           {complemento.name}
         </CardTitle>
         {complemento.description && (
@@ -58,13 +58,13 @@ export function ComplementoCard({ complemento }: ComplementoCardProps) {
 
       <CardContent className="flex-1 pt-4" />
 
-      <CardFooter className="flex flex-col gap-3 bg-gradient-to-t from-accent/5 to-transparent">
-        <div className="text-3xl font-bold bg-gradient-to-r from-success to-accent bg-clip-text text-transparent text-center w-full">
+      <CardFooter className="flex flex-col gap-3 bg-gradient-to-t from-secondary/5 to-transparent">
+        <div className="text-3xl font-bold text-secondary text-center w-full">
           ${complemento.price}
         </div>
         <Button 
           onClick={handleAddToCart} 
-          className="w-full h-12 font-bold bg-gradient-to-r from-success via-accent to-secondary text-white hover:from-success/90 hover:via-accent/90 hover:to-secondary/90 shadow-md hover:shadow-glow transition-all duration-300 hover:scale-105"
+          className="w-full h-12 font-bold bg-gradient-to-r from-secondary via-accent to-primary text-white hover:from-secondary/90 hover:via-accent/90 hover:to-primary/90 shadow-md hover:shadow-glow transition-all duration-300 hover:scale-105"
           size="lg"
         >
           <ShoppingCart className="h-5 w-5 mr-2" />

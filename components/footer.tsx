@@ -63,16 +63,18 @@ export function Footer() {
                 href={`https://maps.google.com/?q=${pizzeriaConfig.coordenadas}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-primary transition-colors"
+                className="flex items-start gap-2 hover:text-primary transition-colors"
               >
-                <MapPin className="h-5 w-5" />
-                <span>{pizzeriaConfig.ciudad}</span>
-                <span>{pizzeriaConfig.ubicacion}</span>
+                <MapPin className="h-5 w-5 mt-0.5 shrink-0" />
+                <div className="flex flex-col">
+                  <span>{pizzeriaConfig.ciudad}</span>
+                  <span className="text-sm">{pizzeriaConfig.ubicacion}</span>
+                </div>
               </Link>
             </div>
           </div>
 
-          {/* Enlaces utiles */}
+          {/* Enlaces utiles 
           <div className="animate-fadeIn">
             <h3 className="font-bold text-lg mb-4 text-primary">Enlaces</h3>
             <div className="space-y-2">
@@ -106,7 +108,7 @@ export function Footer() {
               </Link>
             </div>
           </div>
-
+              */}
           {/* Politicas */}
           <div className="animate-fadeIn">
             <h3 className="font-bold text-lg mb-4 text-primary">Informacion Legal</h3>

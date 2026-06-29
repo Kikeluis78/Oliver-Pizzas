@@ -1,123 +1,124 @@
 // Especialidades 2x1
 export const especialidades2x1 = [
   {
-    name: "Al Pastor",
-    ingredients: "Carne al pastor, piña y cebolla",
+    name: "Al PASTOR OLIVER",
+    ingredients: "Carne , Piña , Cebolla y Chipotle",
     prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
   },
   {
-    name: "Hawaiana",
-    ingredients: "Piña, jamón y queso",
+    name: "HAWAIANA",
+    ingredients: "Piña, Jamón ,Tocino",
     prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
   },
   {
-    name: "Hawaiana Campestre",
-    ingredients: "Pollo, elote, piña y queso",
+    name: "OLIVER ESPECIAL",
+    ingredients: "Atun,Salami,Pimiento Verde,Cebolla,Aguacate,Champiñones y Tocino-",
     prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
   },
   
   {
-    name: "Hawaiana Napoli",
-    ingredients: "Pierna, tocino, piña y queso",
+    name: "RANCHERA",
+    ingredients: "Frijol,Jalapeños,Chorizo y Cebolla",
     prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
   },
   {
-    name: "Hawaiana Especial",
-    ingredients: "Peperoni, carne molida, champiñones, aceitunas, elote, piña y queso",
+    name: "COMBINADA",
+    ingredients: "Jamòn,Salami,Pimiento Verde,Champiñones,Chorizo y Cebolla",
     prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
   },
   {
-    name: "Carnes Frias",
-    ingredients: "Pierna, salchicha, jamón, lomo y peperoni",
+    name: "MEXICANA",
+    ingredients: "Jañapeños,frijol,Chorizo,Pierna,Jitomate y Aguacate.",
     prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
   },
   {
-    name: "4 Stagioni",
-    ingredients: "Jamón, champiñones, aceitunas y queso",
+    name: "AL PASTOR",
+    ingredients: "Jamon,Piña,Chorizo y Tocino",
     prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
   },
   {
-    name: "Ortolana",
-    ingredients: "Champiñones, pimiento verde, cebolla, jalapeños y queso",
+    name: "CUBANA",
+    ingredients: "Jamòn,Pierna,Aguacate,Tocino,Jitomate y Atun",
     prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
   },
   {
-    name: "Vegetariana Queen",
-    ingredients: "Champiñones, pimiento verde, cebolla, aguacate, aceitunas y queso",
+    name: "SUCULENTA",
+    ingredients: "Chorizo,Aguacate,Pierna y Jalapeños",
     prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
   },
   {
-    name: "La Della Napoli",
-    ingredients: "Jamón, salami, chorizo, pimiento verde, champiñones, cebolla y queso",
+    name: "AZTECA",
+    ingredients: "Champiñones, Frijol,Jalapeños y Tocino",
     prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
   },
   {
-    name: "Mexicanisima",
-    ingredients: "Pierna, pollos, jalapeños, aguacate y queso",
+    name: "VEGETARIANA",
+    ingredients: "Pimiento Verde,Cebolla,Champiñones y Aceitunas",
     prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
   },
   {
-    name: "Peperomania",
-    ingredients: "Peperoni, chorizo, cebolla, pimiento verde y queso",
+    name: "MAFIOSA",
+    ingredients: "Champiñones,Peperoni,Salami,Chorizo ySalchicha",
     prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
   },
   {
-    name: "Ranchera",
-    ingredients: "Chorizo, jalapeños, cebolla, frijoles y queso",
+    name: "CARNES FRIAS",
+    ingredients: "Jamòn,Salami,Pierna,Chorizo y Salchicha.",
     prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
   },
   {
-    name: "Azteca",
-    ingredients: "Tocino, frijoles, jalapeños, cebolla, champiñones y queso",
-    prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
+    name: "MARINERA",
+    ingredients: "Camanron,aceituna,Calamar,Atùn y Cebolla",
+    prices: { CH: 210, MED: 260, GDE: 320, FAM: 410 },
   },
   {
-    name: "Capri",
-    ingredients: "Carne molida, frijoles, jalapeños, cebolla y queso",
-    prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
-  },
-  {
-    name: "Alemana",
-    ingredients: "Lomo, salchicha, jamón, jalapeños, cebolla y queso",
-    prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
-  },
-  {
-    name: "Suprema",
-    ingredients: "Carne molida, salchicha, champiñones, chorizo, cebolla y tocino y queso",
-    prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
-  },
-  {
-    name: "Cubana Especial",
-    ingredients: "Frijoles, cebolla, tocino, jamón, champiñones, pimiento v, mayonesa, aguacate y queso",
-    prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
-  },
-  {
-    name: "Peperoni Especial",
-    ingredients: "Peperoni, champiñones, carne molida y queso",
-    prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
-  },
-  {
-    name: "Siciliana",
-    ingredients: "Camarón, atún, aceitunas y queso",
-    prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
-  },
-  {
-    name: "Cubana",
-    ingredients: "Atún, jalapeños, jitomate y queso",
-    prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
-  },
-  {
-    name: "Napoli Especial",
-    ingredients: "Camarón, ostión ahumado, jalapeños, cebolla, aguacate y queso",
-    prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
-  },
-  {
-    name: "Supernapoli",
-    ingredients: "Atún, mejillones, ostión ahumado, aceitunas, cebolla y queso",
-    prices: { CH: 140, MED: 235, GDE: 275, FAM: 325 },
+    name: "MARISCOS",
+    ingredients: "Atùn,Aceitunas,Calamar en su Tinta",
+    prices: { CH: 200, MED: 250, GDE: 300, FAM: 375 },
   },
 ]
-
+ export const UnIngrediente = [
+   {
+    name: "PEPERONI",
+    ingredients: "Peperoni",
+    prices: { CH: 130, MED: 220, GDE: 250, FAM: 300 },
+  },
+   {
+    name: "PIERNA",
+    ingredients: "Pierna",
+    prices: { CH: 130, MED: 220, GDE: 250, FAM: 300 },
+  },
+   {
+    name: "JAMON",
+    ingredients: "Jampòn",
+    prices: { CH: 130, MED: 220, GDE: 250, FAM: 300 },
+  },
+   {
+    name: "TOCINO",
+    ingredients: "Tocino",
+    prices: { CH: 130, MED: 220, GDE: 250, FAM: 300 },
+  },
+   {
+    name: "SALAMI",
+    ingredients: "Salami",
+    prices: { CH: 130, MED: 220, GDE: 250, FAM: 300 },
+  },
+   {
+    name: "CHORIZO",
+    ingredients: "Chorizo",
+    prices: { CH: 130, MED: 220, GDE: 250, FAM: 300 },
+  }, 
+  {
+    name: "SALCHICHA",
+    ingredients: "Salchicha",
+    prices: { CH: 130, MED: 220, GDE: 250, FAM: 300 },
+  },
+   {
+    name: "CHAMPIÑONES",
+    ingredients: "Champiñones",
+    prices: { CH: 130, MED: 220, GDE: 250, FAM: 300 },
+  },
+ ]
 // Especialidades 3x1
 export const especialidades3x1 = especialidades2x1
 
@@ -125,58 +126,23 @@ export const especialidades3x1 = especialidades2x1
 export const paquetes = [
   {
     id: "pkg-1",
-    name: "Paquete Familiar",
-    description: "Pizza Grande + Bebida 2L",
+    name: "MEGA OLIVER",
+    description: "Pizza cuadrada 4 Especiliades a escojer 38 x 52 cm.",
     image: "/family-pizza-package-with-drinks.jpg",
-    price: 399,
+    price: 315,
   },
-  {
-    id: "pkg-2",
-    name: "Paquete Pareja",
-    description: "Pizza Mediana + 2 Refrescos",
-    image: "/two-for-one-pizza-deal.jpg",
-    price: 299,
-  },
-  {
-    id: "pkg-3",
-    name: "Paquete Corazon",
-    description: "Pizza en Forma de Corazón + Bebida",
-    image: "/heart-shaped-pizza.jpg",
-    price: 349,
-  },
-  {
-    id: "pkg-4",
-    name: "Paquete Mega",
-    description: "Pizza Familiar + 3L de Bebida",
-    image: "/giant-mega-pizza.jpg",
-    price: 499,
-  },
-  {
-    id: "pkg-promo-mes",
-    name: "Promo del Mes",
-    description: "Paquete especial por temporada",
-    image: "/two-for-one-pizza-deal.jpg",
-    price: 259,
-  },
+ 
 ]
 
 // Complementos
 export const complementos = {
   bebidas: [
-    { id: "refresco-2lt", name: "Refresco de Sabor 2 Lts", price: 45, description: "" },
-    { id: "coca-2lt", name: "Coca Cola 2 Lts", price: 49, description: "" },
-    { id: "refresco-lata", name: "Refresco de Lata", price: 28, description: "" },
+    { id: "refrescos", name: "Refresco", price: 15, description: "" },
+    
   ],
   spaguetti: [
-    { id: "bolognese", name: "Spaguetti alla Bolognese", price: 109, description: "Salsa, carne molida y queso" },
-    { id: "della-casa", name: "Spaguetti de la Casa", price: 109, description: "Jamón, champiñones y queso" },
-    { id: "napoli", name: "Spaguetti Napoli", price: 109, description: "Salsa napoli y queso" },
-    {
-      id: "carbonarina",
-      name: "Spaguetti alla Carbonarina",
-      price: 109,
-      description: "Tocino, champiñones, cebolla y queso",
-    },
+    { id: "Spaguetti", name: "Spaguetti", price:70, description: " Para 2 Personas Ingredientes: Salsa, carne molida y queso" },
+
   ],
 }
 

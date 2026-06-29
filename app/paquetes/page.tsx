@@ -3,7 +3,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { ShoppingCart } from "lucide-react"
+import { ShoppingCart, Package } from "lucide-react"
 import { useCart } from "@/hooks/use-cart"
 import { useRequireAddress } from "@/hooks/use-require-address"
 import Image from "next/image"
@@ -60,9 +60,12 @@ export default function PaquetesPage() {
       <Header />
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="mb-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-3 bg-gradient-to-r from-accent via-secondary to-primary bg-clip-text text-transparent drop-shadow-lg">
-            🎁 Paquetes Especiales
-          </h1>
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <Package className="h-10 w-10 text-accent" />
+            <h1 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-accent via-secondary to-primary bg-clip-text text-transparent drop-shadow-lg">
+              Paquetes Especiales
+            </h1>
+          </div>
           <p className="text-lg text-muted-foreground font-medium">
             Disfruta de nuestros paquetes especiales con las mejores combinaciones
           </p>
