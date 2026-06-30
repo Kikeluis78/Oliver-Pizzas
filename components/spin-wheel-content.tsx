@@ -147,7 +147,7 @@ export function SpinWheelContent({ onBack }: SpinWheelContentProps) {
       <Card className="w-full">
         <CardHeader className="text-center">
           <CardTitle className="text-3xl font-extrabold bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">
-            🎰 Tragamonedas de la Suerte
+            🎰 Giro de la Suerte
           </CardTitle>
           <CardDescription className="mt-2 text-base">
             {canSpinNow 
@@ -179,7 +179,7 @@ export function SpinWheelContent({ onBack }: SpinWheelContentProps) {
           {/* Lista de premios */}
           <div className="w-full max-w-sm mt-4 p-4 bg-muted/50 rounded-lg">
             <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3 font-bold text-center">
-              🎁 Premios Cada 24 Horas
+              🎁 Obten Premios Cada 24 Horas
             </p>
             <div className="grid grid-cols-3 gap-2 text-xs">
               <div className="flex items-center gap-1 text-green-400">
