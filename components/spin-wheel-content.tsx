@@ -14,7 +14,12 @@ import {
   getLastWin, 
   getRemainingTime, 
   formatTime,
-  addPointsToUser 
+  addMoneyToUser,
+  addWonPizza,
+  addWonDiscount,
+  addWonGift,
+  updateStreak,
+  getStreakStatus
 } from "@/lib/spin-utils"
 
 interface SpinWheelContentProps {
@@ -25,6 +30,7 @@ export function SpinWheelContent({ onBack }: SpinWheelContentProps) {
   const [canSpinNow, setCanSpinNow] = useState(true)
   const [remainingTime, setRemainingTime] = useState(0)
   const [lastWin, setLastWin] = useState<Prize | null>(null)
+  const [streakStatus, setStreakStatus] = useState({ current: 0, remaining: 10, completed: false, lastDate: "" })
 
   // Verificar estado inicial
   useEffect(() => {
@@ -32,6 +38,7 @@ export function SpinWheelContent({ onBack }: SpinWheelContentProps) {
       setCanSpinNow(canSpin())
       setRemainingTime(getRemainingTime())
       setLastWin(getLastWin())
+      setStreakStatus(getStreakStatus())
     }
 
     checkSpinStatus()
@@ -51,6 +58,23 @@ export function SpinWheelContent({ onBack }: SpinWheelContentProps) {
 
   // Manejar victoria
   const handleWin = (prize: Prize) => {
+    // Actualizar racha
+    const streakResult = updateStreak()
+    setStreakStatus(getStreakStatus())
+
+    // Si rompió la racha, mostrar alerta
+    if (streakResult.broken) {
+      Swal.fire({
+        title: "¡Racha Perdida! 😢",
+        html: `
+          <p class="text-lg">No giraste ayer y perdiste todos tus premios.</p>
+          <p class="text-sm text-gray-500 mt-2">¡Vuelve a empezar y llega a 10 días!</p>
+        `,
+        icon: "warning",
+        confirmButtonText: "Entendido",
+      })
+    }
+
     // Guardar el giro
     saveSpin()
     saveLastWin(prize)
@@ -58,25 +82,57 @@ export function SpinWheelContent({ onBack }: SpinWheelContentProps) {
     setCanSpinNow(false)
     setRemainingTime(getRemainingTime())
 
-    // Sumar puntos si corresponde
-    if (prize.type === "points") {
-      addPointsToUser(prize.value as number)
-    }
-
-    // Mostrar animación para premios grandes
-    if (prize.type === "pizza" || prize.type === "gift" || (prize.type === "points" && typeof prize.value === "number" && prize.value >= 50)) {
+    // Procesar premio según tipo
+    if (prize.type === "money") {
+      const newBalance = addMoneyToUser(prize.value as number)
       Swal.fire({
-        title: "¡FELICIDADES! 🎉",
+        title: "¡GANASTE! 💰",
         html: `
           <div class="text-5xl mb-4">${prize.icon}</div>
-          <p class="text-2xl font-bold">${prize.label}</p>
-          ${prize.type === "points" ? '<p class="text-sm text-gray-500 mt-2">Sumado a tus puntos</p>' : ""}
+          <p class="text-3xl font-bold text-green-500">${prize.label}</p>
+          <p class="text-sm text-gray-500 mt-2">Se sumó a tu saldo</p>
+          <p class="text-lg font-semibold mt-2">Saldo total: $${newBalance.toFixed(2)}</p>
+          <p class="text-xs text-gray-400 mt-1">No canjeable por efectivo</p>
         `,
         icon: "success",
         confirmButtonText: "¡Genial!",
-        customClass: {
-          popup: "animate-bounce"
-        }
+      })
+    } else if (prize.type === "discount") {
+      addWonDiscount(prize.value as number)
+      Swal.fire({
+        title: "¡DESCUENTO! 🏷️",
+        html: `
+          <div class="text-5xl mb-4">${prize.icon}</div>
+          <p class="text-3xl font-bold text-purple-500">${prize.label}</p>
+          <p class="text-sm text-gray-500 mt-2">Válido para tu próxima compra</p>
+        `,
+        icon: "success",
+        confirmButtonText: "¡Gracias!",
+      })
+    } else if (prize.type === "pizza") {
+      addWonPizza(prize.value as string)
+      Swal.fire({
+        title: "¡PIZZA GRATIS! 🍕",
+        html: `
+          <div class="text-5xl mb-4">🍕</div>
+          <p class="text-2xl font-bold text-orange-500">${prize.label} Gratis</p>
+          <p class="text-sm text-gray-600 mt-2 font-semibold">Especialidad de 1 ingrediente</p>
+          <p class="text-xs text-gray-400 mt-1">No canjeable por efectivo</p>
+        `,
+        icon: "success",
+        confirmButtonText: "¡Delicioso!",
+      })
+    } else if (prize.type === "gift") {
+      addWonGift()
+      Swal.fire({
+        title: "¡PREMIO SORPRESA! 🎁",
+        html: `
+          <div class="text-5xl mb-4">🎁</div>
+          <p class="text-2xl font-bold text-pink-500">${prize.label}</p>
+          <p class="text-sm text-gray-500 mt-2">¡Descúbrelo en tu próximo pedido!</p>
+        `,
+        icon: "success",
+        confirmButtonText: "¡Qué emoción!",
       })
     }
   }
@@ -120,23 +176,68 @@ export function SpinWheelContent({ onBack }: SpinWheelContentProps) {
             disabled={!canSpinNow}
           />
 
-          {/* Información de probabilidades */}
+          {/* Lista de premios */}
           <div className="w-full max-w-sm mt-4 p-4 bg-muted/50 rounded-lg">
-            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2 font-bold text-center">
-              Probabilidades
+            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3 font-bold text-center">
+              🎁 Premios Cada 24 Horas
             </p>
-            <div className="grid grid-cols-3 gap-2 text-xs text-muted-foreground">
-              <div>1 Punto: 40%</div>
-              <div>2 Puntos: 25%</div>
-              <div>3 Puntos: 15%</div>
-              <div>50 Puntos: 8%</div>
-              <div>Pizza: 6%</div>
-              <div>Descuentos: 5%</div>
-              <div>Regalo: 1%</div>
+            <div className="grid grid-cols-3 gap-2 text-xs">
+              <div className="flex items-center gap-1 text-green-400">
+                <span>💵</span> $0.50
+              </div>
+              <div className="flex items-center gap-1 text-green-500">
+                <span>💵</span> $1.00
+              </div>
+              <div className="flex items-center gap-1 text-green-600">
+                <span>💵</span> $2.00
+              </div>
+              <div className="flex items-center gap-1 text-emerald-500">
+                <span>💰</span> $5.00
+              </div>
+              <div className="flex items-center gap-1 text-emerald-600">
+                <span>💰</span> $10.00
+              </div>
+              <div className="flex items-center gap-1 text-cyan-500">
+                <span>💎</span> $15.00
+              </div>
+              <div className="flex items-center gap-1 text-cyan-600">
+                <span>💎</span> $30.00
+              </div>
+              <div className="flex items-center gap-1 text-yellow-500">
+                <span>👑</span> $100.00
+              </div>
+              <div className="flex items-center gap-1 text-purple-500">
+                <span>🏷️</span> 50%
+              </div>
+              <div className="flex items-center gap-1 text-orange-500">
+                <span>🍕</span> Pizza
+              </div>
+              <div className="flex items-center gap-1 text-pink-500">
+                <span>🎁</span> Sorpresa
+              </div>
             </div>
+            <p className="text-[10px] text-muted-foreground/70 mt-3 text-center">
+              * El dinero se acumula. No canjeable por efectivo.
+            </p>
           </div>
+
+          {/* Sistema de Racha */}
+          <div className="w-full max-w-sm mt-2 p-4 bg-gradient-to-r from-orange-500/10 to-red-500/10 border border-orange-500/30 rounded-lg">
+            <p className="text-xs uppercase tracking-widest text-orange-400 mb-2 font-bold text-center flex items-center justify-center gap-1">
+              🔥 Sistema de Racha
+            </p>
+            <p className="text-xs text-center text-muted-foreground">
+              Gira <span className="font-bold text-orange-400">10 días seguidos</span> para mantener tus premios
+            </p>
+            <p className="text-[10px] text-center text-red-400 mt-1">
+              ⚠️ Si pierdes un día, pierdes todo y empiezas de 0
+            </p>
+          </div>
+        
         </CardContent>
       </Card>
     </>
   )
 }
+
+

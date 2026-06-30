@@ -4,11 +4,13 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Star } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Star, Wallet, Gift, Tag } from "lucide-react"
 import { useEffect, useState } from "react"
 import { RewardsSocialContent } from "@/components/rewards-social-content"
 import { DailyTasksContent } from "@/components/daily-tasks-content"
 import { SpinWheelContent } from "@/components/spin-wheel-content"
+import { getMoneyBalance, getAvailablePizzas, getAvailableDiscounts } from "@/lib/spin-utils"
 
 interface RewardsData {
   points: number
@@ -26,12 +28,54 @@ export default function RecompensasPage() {
     completedOnce: [],
     dailyTasks: {},
   })
+  const [moneyBalance, setMoneyBalance] = useState(0)
+  const [availablePizzas, setAvailablePizzas] = useState(0)
+  const [availableDiscounts, setAvailableDiscounts] = useState(0)
 
   useEffect(() => {
     setMounted(true)
     const saved = localStorage.getItem("rewardsData")
     if (saved) {
-      setRewards(JSON.parse(saved))
+      try {
+        const parsed = JSON.parse(saved)
+        setRewards({
+          points: parsed.points ?? 0,
+          completedOnce: parsed.completedOnce ?? [],
+          dailyTasks: parsed.dailyTasks ?? {},
+        })
+      } catch {
+        console.error("Error parsing rewardsData from localStorage")
+      }
+    }
+    // Cargar datos de premios
+    setMoneyBalance(getMoneyBalance())
+    setAvailablePizzas(getAvailablePizzas().length)
+    setAvailableDiscounts(getAvailableDiscounts().length)
+  }, [])
+
+  // Actualizar datos al volver al menú
+  const refreshData = () => {
+    // Pequeño delay para asegurar que localStorage se actualizó
+    setTimeout(() => {
+      setMoneyBalance(getMoneyBalance())
+      setAvailablePizzas(getAvailablePizzas().length)
+      setAvailableDiscounts(getAvailableDiscounts().length)
+    }, 100)
+  }
+
+  // Escuchar cambios en localStorage desde otras pestañas/componentes
+  useEffect(() => {
+    const handleStorageChange = () => {
+      setMoneyBalance(getMoneyBalance())
+      setAvailablePizzas(getAvailablePizzas().length)
+      setAvailableDiscounts(getAvailableDiscounts().length)
+    }
+
+    // Evento personalizado para actualizaciones dentro de la misma página
+    window.addEventListener('rewardsUpdated', handleStorageChange)
+    
+    return () => {
+      window.removeEventListener('rewardsUpdated', handleStorageChange)
     }
   }, [])
 
@@ -71,42 +115,44 @@ export default function RecompensasPage() {
     <>
       <Header />
       <main className="min-h-screen bg-background py-0">
-        {/* Gaming Header - Puntos */}
+        {/* Gaming Header - Premios */}
         <div className="bg-gradient-to-r from-primary via-accent to-secondary border-b-4 border-primary/50 shadow-lg">
           <div className="container mx-auto px-4 py-6">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {/* Puntos Acumulados */}
-              <div className="bg-black/20 backdrop-blur border-2 border-primary/50 rounded-lg p-4 hover:border-primary/100 transition-all hover:shadow-glow">
-                <p className="text-xs uppercase tracking-widest text-white/90 mb-1 font-bold">Puntos Acumulados</p>
-                <div className="text-3xl font-black text-white drop-shadow-lg">{rewards.points}</div>
-                <p className="text-xs text-white/70 mt-1">Total del cuenta</p>
-              </div>
-
-              {/* Nivel */}
-              <div className="bg-black/20 backdrop-blur border-2 border-secondary/50 rounded-lg p-4 hover:border-secondary/100 transition-all hover:shadow-glow">
-                <p className="text-xs uppercase tracking-widest text-white/90 mb-1 font-bold">Nivel</p>
-                <div className="text-2xl font-black text-white drop-shadow-lg">
-                  {rewards.points < 500 ? "🥉 BRONCE" : rewards.points < 1500 ? "🥈 PLATA" : "🥇 ORO"}
-                </div>
-                <p className="text-xs text-white/70 mt-1">
-                  {rewards.points < 500 ? "0-499" : rewards.points < 1500 ? "500-1499" : "1500+"}
+              {/* Saldo Acumulado */}
+              <div className="bg-black/20 backdrop-blur border-2 border-green-400/50 rounded-lg p-4 hover:border-green-400/100 transition-all">
+                <p className="text-xs uppercase tracking-widest text-white/90 mb-1 font-bold flex items-center gap-1">
+                  <Wallet className="h-3 w-3" /> Saldo
                 </p>
+                <div className="text-3xl font-black text-green-400 drop-shadow-lg">${moneyBalance.toFixed(2)}</div>
+                <p className="text-xs text-white/70 mt-1">Acumulado en premios</p>
               </div>
 
-              {/* Tareas Completadas Hoy */}
-              <div className="bg-black/20 backdrop-blur border-2 border-accent/50 rounded-lg p-4 hover:border-accent/100 transition-all hover:shadow-glow">
+              {/* Pizzas Ganadas */}
+              <div className="bg-black/20 backdrop-blur border-2 border-orange-400/50 rounded-lg p-4 hover:border-orange-400/100 transition-all">
+                <p className="text-xs uppercase tracking-widest text-white/90 mb-1 font-bold flex items-center gap-1">
+                  <Gift className="h-3 w-3" /> Pizzas
+                </p>
+                <div className="text-3xl font-black text-orange-400 drop-shadow-lg">{availablePizzas}</div>
+                <p className="text-xs text-white/70 mt-1">Disponibles para usar</p>
+              </div>
+
+              {/* Descuentos */}
+              <div className="bg-black/20 backdrop-blur border-2 border-purple-400/50 rounded-lg p-4 hover:border-purple-400/100 transition-all">
+                <p className="text-xs uppercase tracking-widest text-white/90 mb-1 font-bold flex items-center gap-1">
+                  <Tag className="h-3 w-3" /> Descuentos
+                </p>
+                <div className="text-3xl font-black text-purple-400 drop-shadow-lg">{availableDiscounts}</div>
+                <p className="text-xs text-white/70 mt-1">Disponibles</p>
+              </div>
+
+              {/* Tareas Hoy */}
+              <div className="bg-black/20 backdrop-blur border-2 border-accent/50 rounded-lg p-4 hover:border-accent/100 transition-all">
                 <p className="text-xs uppercase tracking-widest text-white/90 mb-1 font-bold">Tareas Hoy</p>
                 <div className="text-3xl font-black text-white drop-shadow-lg">
                   {Object.values(rewards.dailyTasks).filter(d => d === new Date().toDateString()).length}/4
                 </div>
                 <p className="text-xs text-white/70 mt-1">Completa todas</p>
-              </div>
-
-              {/* Racha */}
-              <div className="bg-black/20 backdrop-blur border-2 border-primary/50 rounded-lg p-4 hover:border-primary/100 transition-all hover:shadow-glow">
-                <p className="text-xs uppercase tracking-widest text-white/90 mb-1 font-bold">🔥 Racha</p>
-                <div className="text-3xl font-black text-white drop-shadow-lg">+10</div>
-                <p className="text-xs text-white/70 mt-1">Bonus multiplicador</p>
               </div>
             </div>
           </div>
@@ -115,6 +161,24 @@ export default function RecompensasPage() {
         <div className="container mx-auto px-4 max-w-4xl pt-8">
           {view === "menu" ? (
             <div className="grid gap-6 md:grid-cols-2">
+              {/* Tarjeta Tragamonedas */}
+              <Card 
+                className="cursor-pointer hover:shadow-2xl transition-all duration-300 hover:scale-105 border-4 border-yellow-400/60 bg-gradient-to-br from-card via-yellow-500/5 to-orange-500/5 hover:border-yellow-400/100 hover:shadow-glow group"
+                onClick={() => setView("wheel")}
+              >
+                <CardHeader className="bg-gradient-to-r from-yellow-500/10 to-orange-500/10">
+                  <CardTitle className="text-2xl font-extrabold bg-gradient-to-r from-yellow-500 to-orange-500 bg-clip-text text-transparent group-hover:from-yellow-400 group-hover:to-orange-400 transition-all">
+                    🎰 Tragamonedas
+                  </CardTitle>
+                  <CardDescription>Gira y gana dinero, pizzas y más</CardDescription>
+                </CardHeader>
+                <CardContent className="pt-6">
+                  <div className="text-4xl font-bold text-yellow-500 mb-2">$0.50 - $250</div>
+                  <p className="text-sm text-muted-foreground">Premios en dinero acumulable</p>
+                  <p className="text-xs text-muted-foreground/70 mt-1">Una vez por día</p>
+                </CardContent>
+              </Card>
+
               {/* Tarjeta Tareas Diarias */}
               <Card 
                 className="cursor-pointer hover:shadow-2xl transition-all duration-300 hover:scale-105 border-4 border-accent/60 bg-gradient-to-br from-card via-accent/5 to-secondary/5 hover:border-accent/100 hover:shadow-glow group"
@@ -149,37 +213,19 @@ export default function RecompensasPage() {
                 </CardContent>
               </Card>
 
-              {/* Tarjeta Rulita de la Suerte */}
+              {/* Tarjeta Game - Próximamente */}
               <Card 
-                className="cursor-pointer hover:shadow-2xl transition-all duration-300 hover:scale-105 border-4 border-secondary/60 bg-gradient-to-br from-card via-secondary/5 to-accent/5 hover:border-secondary/100 hover:shadow-glow group"
-                onClick={() => setView("wheel")}
+                className="cursor-not-allowed transition-all duration-300 border-4 border-muted/40 bg-muted/5 group opacity-60"
               >
-                <CardHeader className="bg-gradient-to-r from-secondary/10 to-accent/10">
-                  <CardTitle className="text-2xl font-extrabold bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent group-hover:from-secondary/80 group-hover:to-accent/80 transition-all">
-                    🎡 Rulita de la Suerte
-                  </CardTitle>
-                  <CardDescription>Gira y gana hasta 500 puntos</CardDescription>
-                </CardHeader>
-                <CardContent className="pt-6">
-                  <div className="text-4xl font-bold text-secondary mb-2">🎰</div>
-                  <p className="text-sm text-muted-foreground">Una vez por día</p>
-                </CardContent>
-              </Card>
-
-              {/* Tarjeta Game */}
-              <Card 
-                className="cursor-pointer hover:shadow-2xl transition-all duration-300 hover:scale-105 border-4 border-primary/60 bg-gradient-to-br from-card via-primary/5 to-secondary/5 hover:border-primary/100 hover:shadow-glow group"
-                onClick={() => setView("game")}
-              >
-                <CardHeader className="bg-gradient-to-r from-primary/10 to-secondary/10">
-                  <CardTitle className="text-2xl font-extrabold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent group-hover:from-primary/80 group-hover:to-secondary/80 transition-all">
-                    🎮 Game
+                <CardHeader className="bg-gradient-to-r from-muted/10 to-muted/5">
+                  <CardTitle className="text-2xl font-extrabold text-muted-foreground">
+                    🎮 Mini Game
                   </CardTitle>
                   <CardDescription>Juega y gana puntos</CardDescription>
                 </CardHeader>
                 <CardContent className="pt-6">
-                  <div className="text-4xl font-bold text-primary mb-2">🕹️</div>
-                  <p className="text-sm text-muted-foreground">Diviértete ganando</p>
+                  <div className="text-4xl font-bold text-muted-foreground mb-2">🕹️</div>
+                  <p className="text-sm text-muted-foreground">Próximamente</p>
                 </CardContent>
               </Card>
             </div>
@@ -196,34 +242,8 @@ export default function RecompensasPage() {
               onTaskComplete={(platform, points) => handleTaskComplete(platform, points, "daily")}
             />
           ) : view === "wheel" ? (
-            <SpinWheelContent onBack={() => setView("menu")} />
-          ) : (
-            <div className="flex flex-col items-center gap-6">
-              <Button 
-                variant="outline" 
-                className="w-full"
-                onClick={() => setView("menu")}
-              >
-                ← Volver
-              </Button>
-              <Card className="w-full max-w-2xl">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-center justify-center">
-                    <span className="text-4xl">🎮</span>
-                    Mini Game
-                  </CardTitle>
-                  <CardDescription className="text-center">Juega y gana puntos</CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-col items-center gap-6">
-                  <div className="text-6xl">🕹️</div>
-                  <Button size="lg" className="w-full">
-                    Jugar (próximamente)
-                  </Button>
-                  <p className="text-sm text-muted-foreground text-center">Juego simple de agilidad</p>
-                </CardContent>
-              </Card>
-            </div>
-          )}
+            <SpinWheelContent onBack={() => { setView("menu"); refreshData(); }} />
+          ) : null}
         </div>
       </main>
       <Footer />
